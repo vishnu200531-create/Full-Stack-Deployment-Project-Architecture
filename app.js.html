@@ -1,0 +1,113 @@
+// ==========================================================================
+// 1. DATA STATE PERSISTENCE NODE
+// ==========================================================================
+const globalState = {
+    cart: [],
+    products: [
+        { id: 1, title: "Architectural Workstation", desc: "Performance-tuned modular platform for micro-system execution.", price: 1499, icon: "💻" },
+        { id: 2, title: "Deterministic Controller", desc: "Production-ready automated component sync relay array module.", price: 299, icon: "🎛️" },
+        { id: 3, title: "Tokenized Memory Array", desc: "High-density flash peripheral layer with cryptographical parity bounds.", price: 120, icon: "💾" }
+    ]
+};
+
+// ==========================================================================
+// 2. MODULAR VIEW COMPONENT DECLARATIONS
+// ==========================================================================
+const CatalogView = {
+    render: () => {
+        const cards = globalState.products.map(p => `
+            <article class="product-card">
+                <div class="image-placeholder">${p.icon}</div>
+                <div class="product-details">
+                    <h3 class="product-title">${p.title}</h3>
+                    <p class="product-desc">${p.desc}</p>
+                    <div class="product-footer">
+                        <span class="product-price">$${p.price}</span>
+                        <button class="action-btn buy-btn" data-id="${p.id}">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+        `).join('');
+
+        return `
+            <section class="view-header">
+                <h2>Product Catalog</h2>
+                <p>Asset-optimized distribution arrays loaded directly via client frameworks.</p>
+            </section>
+            <div class="catalog-grid">${cards}</div>
+        `;
+    }
+};
+
+const AboutView = {
+    render: () => `
+        <section class="view-header">
+            <h2>About Deployment Matrix</h2>
+            <p>This single page structure runs a native client-side routing model over pushState APIs.</p>
+        </section>
+        <p style="color: var(--text-muted);">Assets are loaded lazily and templates render deterministically to reduce server processing strain.</p>
+    `
+};
+
+const CartView = {
+    render: () => {
+        if (globalState.cart.length === 0) {
+            return `<div class="empty-state"><h2>Your cart is empty</h2><p>Navigate back to the catalog view to assign products.</p></div>`;
+        }
+        const items = globalState.cart.map(item => `
+            <div class="product-card" style="flex-direction: row; padding: 1.5rem; align-items: center; justify-content: space-between; margin-bottom:1rem;">
+                <h4 style="font-size: 1.2rem;">${item.title}</h4>
+                <strong>$${item.price}</strong>
+            </div>
+        `).join('');
+        return `<section class="view-header"><h2>Shopping Cart</h2></section><div>${items}</div>`;
+    }
+};
+
+// Application Router Map Index Configuration
+const routes = {
+    '/': CatalogView,
+    '/about': AboutView,
+    '/cart': CartView
+};
+
+// ==========================================================================
+// 3. CORE ROUTING CONTROLLER & INTERCEPT ENGINE
+// ==========================================================================
+const router = () => {
+    const currentPath = window.location.pathname;
+    const view = routes[currentPath] || CatalogView;
+    
+    // Inject the component content smoothly
+    document.getElementById('root').innerHTML = view.render();
+    updateCartDOMCounter();
+};
+
+// Intercept routing interactions for custom execution paths
+document.body.addEventListener('click', (event) => {
+    const targetLink = event.target.closest('.nav-link');
+    if (targetLink) {
+        event.preventDefault();
+        const destinationPath = targetLink.getAttribute('href');
+        window.history.pushState({}, '', destinationPath);
+        router();
+    }
+
+    // Capture e-commerce click updates inside dynamic cards
+    if (event.target.classList.contains('buy-btn')) {
+        const pId = parseInt(event.target.dataset.id, 10);
+        const selectedProd = globalState.products.find(p => p.id === pId);
+        if (selectedProd) {
+            globalState.cart.push(selectedProd);
+            updateCartDOMCounter();
+        }
+    }
+});
+
+function updateCartDOMCounter() {
+    document.getElementById('cart-count').textContent = globalState.cart.length;
+}
+
+// Window Navigation Event Hooks
+window.addEventListener('popstate', router);
+window.addEventListener('DOMContentLoaded', router);

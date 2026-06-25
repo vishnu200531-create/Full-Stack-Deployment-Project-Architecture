@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architectural Capstone Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAV CONTEXT (SPAs route intercept points) -->
+    <header class="app-navbar">
+        <div class="nav-brand"><a href="/" class="nav-link">StoreFront<b>.</b></a></div>
+        <nav class="nav-links">
+            <a href="/" class="nav-link">Catalog</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/cart" class="nav-link">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <!-- ROUTER MOUNT POINT CONTAINER -->
+    <div id="root" class="app-main-content">
+        <!-- Components inject content dynamically here -->
+    </div>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Production Environment. Optimizations Implemented.</p>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
